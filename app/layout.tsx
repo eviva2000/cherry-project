@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "harness-template",
+  title: "cherry-app",
   description: "Next.js + Postgres harness template",
 };
 
