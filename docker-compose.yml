@@ -1,0 +1,27 @@
+# No top-level `name:` on purpose: compose derives the project name from the
+# folder, so containers, networks and volumes belong to one clone. A fixed name
+# made every clone the same project, and VS Code attached a new project to
+# another project's dev container.
+
+services:
+  db:
+    # Pinned to one major version (AC-3.1). CI must use the same tag.
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: harness_template_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Creates the separate test database on first start.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d harness_template_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:
